@@ -1,6 +1,8 @@
 services:
   mysql:
-    image: mysql:8.0
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.mysql
     container_name: repo_testecs_mysql
     restart: unless-stopped
     environment:
@@ -12,7 +14,6 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./backend/db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot123 --silent || exit 1"]
       interval: 5s
@@ -48,12 +49,11 @@ services:
     restart: unless-stopped
     environment:
       NGINX_API_UPSTREAM: ${NGINX_API_UPSTREAM:-http://backend:3200}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     ports:
       - "8080:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_started
 
 volumes:
   mysql_data:
