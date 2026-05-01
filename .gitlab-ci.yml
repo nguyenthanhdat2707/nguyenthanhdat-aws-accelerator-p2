@@ -2,10 +2,10 @@ stages:
   - validate
   - test
   - infra_plan
-  - infra_apply
-  - build
-  - deploy
-  - smoke
+  #- infra_apply
+  #- build
+  #- deploy
+  #- smoke
 
 variables:
   TF_ROOT: "terraform/envs/dev"
@@ -49,6 +49,7 @@ terraform_plan:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - when: never
   script:
+    - aws sts get-caller-identity
     - terraform -chdir="$TF_ROOT" init -input=false
     - terraform -chdir="$TF_ROOT" plan -input=false -out=tfplan
   artifacts:
