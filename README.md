@@ -1,0 +1,79 @@
+# XBrain Journey
+
+Dev-grade AWS Terraform stack and GitLab CI/CD for a frontend and backend running on ECS Fargate.
+
+## What is included
+
+- VPC with 2 AZs, public/private-app/private-db subnets, IGW, per-AZ NAT gateways, and route tables.
+- External ALB for FE, internal ALB for BE, ECS cluster, FE/BE services, CloudWatch log groups, ECS Exec support.
+- Private RDS MySQL with an AWS-managed master secret, a separate app-user secret in Secrets Manager, VPC endpoints for ECR/Logs/Secrets/SSM, and a private SSM-only bastion.
+- One-off ECS bootstrap task that creates or repairs the database app user before services are deployed.
+- Secrets Manager single-user rotation for the app-user secret, plus EventBridge-triggered ECS redeploys after rotation succeeds.
+- GitLab CI/CD pipeline to validate Terraform, run FE/BE tests, build and push images to ECR, then deploy BE and FE.
+
+## Terraform layout
+
+```text
+terraform/
+├── envs/dev
+└── modules/
+    ├── app-secret
+    ├── app-secret-rotation
+    ├── alb
+    ├── bastion
+    ├── bootstrap-task
+    ├── ecr
+    ├── ecs-cluster
+    ├── ecs-service
+    ├── iam
+    ├── network
+    ├── rds
+    ├── secrets
+    ├── security
+    ├── service-redeploy
+    └── vpc-endpoints
+```
+
+## Apply the infrastructure
+
+```bash
+cd terraform/envs/dev
+terraform init
+terraform plan
+terraform apply
+```
+
+Notes:
+
+- The RDS master password is managed by AWS Secrets Manager through Amazon RDS, not stored in `terraform.tfvars`.
+- `terraform apply` now runs an idempotent ECS bootstrap task to create or repair the app DB user before the FE/BE services are created. The machine running Terraform needs `aws` and `jq` installed and valid AWS credentials.
+- The app-user secret uses single-user rotation. On the first apply Terraform only configures the rotation function and runs the `testSecret` step; it does not force an immediate password rotation during provisioning.
+- The migration task is intentionally disabled in the current `dev` environment wiring so the stack stays focused on provisioning AWS infrastructure first.
+
+## GitLab CI/CD variables
+
+Required AWS credentials on the self-managed runner:
+
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_DEFAULT_REGION`
+- `AWS_ACCOUNT_ID`
+
+The stack creates a dev IAM user for GitLab deploys. Create access keys for that user separately and store them in GitLab CI/CD variables.
+
+Required deploy variables:
+
+- `ECR_FE_REPO`
+- `ECR_BE_REPO`
+- `ECS_CLUSTER_NAME`
+- `ECS_FE_SERVICE_NAME`
+- `ECS_BE_SERVICE_NAME`
+- `PRIVATE_APP_SUBNET_IDS`
+
+Populate them directly from Terraform outputs:
+
+```bash
+terraform -chdir=terraform/envs/dev output -json gitlab_ci_variables
+```
+
+Backend tasks consume the app-user secret via ECS secret injection, and EventBridge forces a new backend deployment after each successful secret rotation. The repository still contains the reusable migration task module and helper script, but they are not wired into the active `dev` environment or CI/CD flow right now.

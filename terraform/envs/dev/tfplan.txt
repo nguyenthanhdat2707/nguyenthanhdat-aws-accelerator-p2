@@ -1,0 +1,3138 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # terraform_data.bootstrap_app_user will be created
+  + resource "terraform_data" "bootstrap_app_user" {
+      + id               = (known after apply)
+      + triggers_replace = {
+          + app_secret_arn     = (known after apply)
+          + bootstrap_task_ref = (known after apply)
+          + db_endpoint        = (known after apply)
+          + master_secret_arn  = (known after apply)
+        }
+    }
+
+  # module.alb.aws_lb.external will be created
+  + resource "aws_lb" "external" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "xbrain-dev-ealb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-ealb"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                                                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-ealb"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.alb.aws_lb.internal will be created
+  + resource "aws_lb" "internal" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = true
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "xbrain-dev-ialb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-ialb"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                                                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-ialb"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.alb.aws_lb_listener.external_http will be created
+  + resource "aws_lb_listener" "external_http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.alb.aws_lb_listener.internal_http will be created
+  + resource "aws_lb_listener" "internal_http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group.be will be created
+  + resource "aws_lb_target_group" "be" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "xbrain-dev-be-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 8080
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags                               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-be-tg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-be-tg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 30
+          + matcher             = "200-399"
+          + path                = "/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.alb.aws_lb_target_group.fe will be created
+  + resource "aws_lb_target_group" "fe" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "xbrain-dev-fe-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags                               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-fe-tg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-fe-tg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 30
+          + matcher             = "200-399"
+          + path                = "/"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.app_secret.aws_cloudformation_stack.this will be created
+  + resource "aws_cloudformation_stack" "this" {
+      + id            = (known after apply)
+      + name          = "xbrain-dev-app-secret"
+      + outputs       = (known after apply)
+      + parameters    = (known after apply)
+      + policy_body   = (known after apply)
+      + tags_all      = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + template_body = jsonencode(
+            {
+              + AWSTemplateFormatVersion = "2010-09-09"
+              + Outputs                  = {
+                  + AppSecretArn  = {
+                      + Value = {
+                          + Ref = "AppSecret"
+                        }
+                    }
+                  + AppSecretName = {
+                      + Value = "xbrain-dev/db/app"
+                    }
+                }
+              + Resources                = {
+                  + AppSecret           = {
+                      + Properties = {
+                          + Description          = "Application database credentials for xbrain-dev"
+                          + GenerateSecretString = {
+                              + ExcludeCharacters    = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+                              + GenerateStringKey    = "password"
+                              + PasswordLength       = 32
+                              + SecretStringTemplate = jsonencode(
+                                    {
+                                      + dbname   = "appdb"
+                                      + engine   = "mysql"
+                                      + username = "app_user"
+                                    }
+                                )
+                            }
+                          + Name                 = "xbrain-dev/db/app"
+                        }
+                      + Type       = "AWS::SecretsManager::Secret"
+                    }
+                  + AppSecretAttachment = {
+                      + Properties = {
+                          + SecretId   = {
+                              + Ref = "AppSecret"
+                            }
+                          + TargetId   = "xbrain-dev-mysql"
+                          + TargetType = "AWS::RDS::DBInstance"
+                        }
+                      + Type       = "AWS::SecretsManager::SecretTargetAttachment"
+                    }
+                }
+            }
+        )
+    }
+
+  # module.app_secret_rotation.aws_cloudformation_stack.this will be created
+  + resource "aws_cloudformation_stack" "this" {
+      + capabilities  = [
+          + "CAPABILITY_AUTO_EXPAND",
+          + "CAPABILITY_IAM",
+        ]
+      + id            = (known after apply)
+      + name          = "xbrain-dev-app-secret-rotation"
+      + outputs       = (known after apply)
+      + parameters    = (known after apply)
+      + policy_body   = (known after apply)
+      + tags_all      = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + template_body = (known after apply)
+    }
+
+  # module.bastion[0].aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = (known after apply)
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "xbrain-dev-bastion-instance-profile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-bastion"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-bastion"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = "ab816538b84e4f038fcf58a0a71057ad8dbc2cfb"
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device (known after apply)
+    }
+
+  # module.bootstrap_task.aws_cloudwatch_log_group.this will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/ecs/xbrain-dev/bootstrap"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 14
+      + skip_destroy      = false
+      + tags              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-bootstrap-log-group"
+          + "Owner"     = "tdat"
+        }
+      + tags_all          = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-bootstrap-log-group"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.bootstrap_task.aws_ecs_task_definition.this will be created
+  + resource "aws_ecs_task_definition" "this" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = (known after apply)
+      + family                   = "xbrain-dev-bootstrap"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags                     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-bootstrap"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                 = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-bootstrap"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + task_role_arn            = (known after apply)
+      + track_latest             = false
+    }
+
+  # module.ecr.aws_ecr_lifecycle_policy.be will be created
+  + resource "aws_ecr_lifecycle_policy" "be" {
+      + id          = (known after apply)
+      + policy      = jsonencode(
+            {
+              + rules = [
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Keep the 10 most recent tagged images"
+                      + rulePriority = 1
+                      + selection    = {
+                          + countNumber    = 10
+                          + countType      = "imageCountMoreThan"
+                          + tagPatternList = [
+                              + "*",
+                            ]
+                          + tagStatus      = "tagged"
+                        }
+                    },
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Expire untagged images after 3 days"
+                      + rulePriority = 2
+                      + selection    = {
+                          + countNumber = 3
+                          + countType   = "sinceImagePushed"
+                          + countUnit   = "days"
+                          + tagStatus   = "untagged"
+                        }
+                    },
+                ]
+            }
+        )
+      + registry_id = (known after apply)
+      + repository  = "xbrain-dev-be"
+    }
+
+  # module.ecr.aws_ecr_lifecycle_policy.fe will be created
+  + resource "aws_ecr_lifecycle_policy" "fe" {
+      + id          = (known after apply)
+      + policy      = jsonencode(
+            {
+              + rules = [
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Keep the 10 most recent tagged images"
+                      + rulePriority = 1
+                      + selection    = {
+                          + countNumber    = 10
+                          + countType      = "imageCountMoreThan"
+                          + tagPatternList = [
+                              + "*",
+                            ]
+                          + tagStatus      = "tagged"
+                        }
+                    },
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Expire untagged images after 3 days"
+                      + rulePriority = 2
+                      + selection    = {
+                          + countNumber = 3
+                          + countType   = "sinceImagePushed"
+                          + countUnit   = "days"
+                          + tagStatus   = "untagged"
+                        }
+                    },
+                ]
+            }
+        )
+      + registry_id = (known after apply)
+      + repository  = "xbrain-dev-fe"
+    }
+
+  # module.ecr.aws_ecr_repository.be will be created
+  + resource "aws_ecr_repository" "be" {
+      + arn                  = (known after apply)
+      + id                   = (known after apply)
+      + image_tag_mutability = "MUTABLE"
+      + name                 = "xbrain-dev-be"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-be"
+          + "Owner"     = "tdat"
+        }
+      + tags_all             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-be"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+
+  # module.ecr.aws_ecr_repository.fe will be created
+  + resource "aws_ecr_repository" "fe" {
+      + arn                  = (known after apply)
+      + id                   = (known after apply)
+      + image_tag_mutability = "MUTABLE"
+      + name                 = "xbrain-dev-fe"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-fe"
+          + "Owner"     = "tdat"
+        }
+      + tags_all             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-fe"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+
+  # module.ecs.aws_cloudwatch_log_group.be will be created
+  + resource "aws_cloudwatch_log_group" "be" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/ecs/xbrain-dev/be"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 14
+      + skip_destroy      = false
+      + tags              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-be-log-group"
+          + "Owner"     = "tdat"
+        }
+      + tags_all          = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-be-log-group"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.ecs.aws_cloudwatch_log_group.fe will be created
+  + resource "aws_cloudwatch_log_group" "fe" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/ecs/xbrain-dev/fe"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 14
+      + skip_destroy      = false
+      + tags              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-fe-log-group"
+          + "Owner"     = "tdat"
+        }
+      + tags_all          = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-fe-log-group"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.ecs.aws_ecs_service.be will be created
+  + resource "aws_ecs_service" "be" {
+      + availability_zone_rebalancing      = "DISABLED"
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 2
+      + enable_ecs_managed_tags            = true
+      + enable_execute_command             = true
+      + health_check_grace_period_seconds  = 60
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "xbrain-dev-be-svc"
+      + platform_version                   = (known after apply)
+      + propagate_tags                     = "SERVICE"
+      + scheduling_strategy                = "REPLICA"
+      + tags                               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-be-svc"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-be-svc"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + load_balancer {
+          + container_name   = "be"
+          + container_port   = 8080
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = (known after apply)
+          + subnets          = (known after apply)
+        }
+    }
+
+  # module.ecs.aws_ecs_service.fe will be created
+  + resource "aws_ecs_service" "fe" {
+      + availability_zone_rebalancing      = "DISABLED"
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 2
+      + enable_ecs_managed_tags            = true
+      + enable_execute_command             = true
+      + health_check_grace_period_seconds  = 60
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "xbrain-dev-fe-svc"
+      + platform_version                   = (known after apply)
+      + propagate_tags                     = "SERVICE"
+      + scheduling_strategy                = "REPLICA"
+      + tags                               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-fe-svc"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-fe-svc"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + load_balancer {
+          + container_name   = "fe"
+          + container_port   = 80
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = (known after apply)
+          + subnets          = (known after apply)
+        }
+    }
+
+  # module.ecs.aws_ecs_task_definition.be will be created
+  + resource "aws_ecs_task_definition" "be" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = (known after apply)
+      + family                   = "xbrain-dev-be"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags                     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-be"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                 = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-be"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + task_role_arn            = (known after apply)
+      + track_latest             = false
+    }
+
+  # module.ecs.aws_ecs_task_definition.fe will be created
+  + resource "aws_ecs_task_definition" "fe" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = (known after apply)
+      + family                   = "xbrain-dev-fe"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags                     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-fe"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                 = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-fe"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + task_role_arn            = (known after apply)
+      + track_latest             = false
+    }
+
+  # module.ecs_cluster.aws_ecs_cluster.this will be created
+  + resource "aws_ecs_cluster" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + name     = "xbrain-dev-ecs"
+      + tags     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-ecs"
+          + "Owner"     = "tdat"
+        }
+      + tags_all = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-ecs"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+
+      + setting {
+          + name  = "containerInsights"
+          + value = "enabled"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.ecs_task_execution_secret_access will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "ecs_task_execution_secret_access" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "secretsmanager:GetSecretValue",
+            ]
+          + resources = (known after apply)
+          + sid       = "ReadDatabaseSecret"
+        }
+    }
+
+  # module.iam.data.aws_iam_policy_document.gitlab_ci_policy will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "gitlab_ci_policy" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "ecr:GetAuthorizationToken",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "EcrAuth"
+        }
+      + statement {
+          + actions   = [
+              + "ecr:BatchCheckLayerAvailability",
+              + "ecr:BatchGetImage",
+              + "ecr:CompleteLayerUpload",
+              + "ecr:DescribeImages",
+              + "ecr:InitiateLayerUpload",
+              + "ecr:PutImage",
+              + "ecr:UploadLayerPart",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "EcrPushPull"
+        }
+      + statement {
+          + actions   = [
+              + "ecs:DescribeServices",
+              + "ecs:DescribeTaskDefinition",
+              + "ecs:DescribeTasks",
+              + "ecs:RegisterTaskDefinition",
+              + "ecs:RunTask",
+              + "ecs:UpdateService",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "EcsDeploy"
+        }
+      + statement {
+          + actions   = [
+              + "iam:PassRole",
+            ]
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "PassTaskRoles"
+        }
+      + statement {
+          + actions   = [
+              + "logs:DescribeLogGroups",
+              + "logs:DescribeLogStreams",
+              + "logs:GetLogEvents",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "ReadCloudWatchLogs"
+        }
+    }
+
+  # module.iam.aws_iam_instance_profile.bastion will be created
+  + resource "aws_iam_instance_profile" "bastion" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "xbrain-dev-bastion-instance-profile"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "xbrain-dev-bastion-ssm-role"
+      + tags        = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-bastion-instance-profile"
+          + "Owner"     = "tdat"
+        }
+      + tags_all    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-bastion-instance-profile"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # module.iam.aws_iam_role.bastion_ssm will be created
+  + resource "aws_iam_role" "bastion_ssm" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "xbrain-dev-bastion-ssm-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-bastion-ssm-role"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-bastion-ssm-role"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role.ecs_task will be created
+  + resource "aws_iam_role" "ecs_task" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "xbrain-dev-ecs-task-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-ecs-task-role"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-ecs-task-role"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role.ecs_task_execution will be created
+  + resource "aws_iam_role" "ecs_task_execution" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "xbrain-dev-ecs-task-execution-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-ecs-task-execution-role"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-ecs-task-execution-role"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.ecs_task_execution_secret_access will be created
+  + resource "aws_iam_role_policy" "ecs_task_execution_secret_access" {
+      + id          = (known after apply)
+      + name        = "xbrain-dev-ecs-task-execution-secret-access"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy.ecs_task_runtime will be created
+  + resource "aws_iam_role_policy" "ecs_task_runtime" {
+      + id          = (known after apply)
+      + name        = "xbrain-dev-ecs-task-runtime"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "ssmmessages:OpenDataChannel",
+                          + "ssmmessages:OpenControlChannel",
+                          + "ssmmessages:CreateDataChannel",
+                          + "ssmmessages:CreateControlChannel",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "*"
+                      + Sid      = "EnableEcsExecChannels"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.bastion_ssm_managed will be created
+  + resource "aws_iam_role_policy_attachment" "bastion_ssm_managed" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = "xbrain-dev-bastion-ssm-role"
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.ecs_task_execution_managed will be created
+  + resource "aws_iam_role_policy_attachment" "ecs_task_execution_managed" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+      + role       = "xbrain-dev-ecs-task-execution-role"
+    }
+
+  # module.iam.aws_iam_user.gitlab_ci will be created
+  + resource "aws_iam_user" "gitlab_ci" {
+      + arn           = (known after apply)
+      + force_destroy = false
+      + id            = (known after apply)
+      + name          = "xbrain-dev-gitlab-ci"
+      + path          = "/"
+      + tags          = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-gitlab-ci"
+          + "Owner"     = "tdat"
+        }
+      + tags_all      = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-gitlab-ci"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + unique_id     = (known after apply)
+    }
+
+  # module.iam.aws_iam_user_policy.gitlab_ci will be created
+  + resource "aws_iam_user_policy" "gitlab_ci" {
+      + id          = (known after apply)
+      + name        = "xbrain-dev-gitlab-ci-deploy"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + user        = "xbrain-dev-gitlab-ci"
+    }
+
+  # module.network.aws_eip.nat["a"] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + tags                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-nat-eip-a"
+          + "Owner"     = "tdat"
+        }
+      + tags_all             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-nat-eip-a"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc                  = (known after apply)
+    }
+
+  # module.network.aws_eip.nat["b"] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + tags                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-nat-eip-b"
+          + "Owner"     = "tdat"
+        }
+      + tags_all             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-nat-eip-b"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc                  = (known after apply)
+    }
+
+  # module.network.aws_internet_gateway.this will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + tags     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-igw"
+          + "Owner"     = "tdat"
+        }
+      + tags_all = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-igw"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.network.aws_nat_gateway.this["a"] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-nat-a"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-nat-a"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.network.aws_nat_gateway.this["b"] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-nat-b"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-nat-b"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.network.aws_route_table.private_app["a"] will be created
+  + resource "aws_route_table" "private_app" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (11 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-app-rt-a"
+          + "Owner"     = "tdat"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-app-rt-a"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table.private_app["b"] will be created
+  + resource "aws_route_table" "private_app" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (11 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-app-rt-b"
+          + "Owner"     = "tdat"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-app-rt-b"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table.private_db["a"] will be created
+  + resource "aws_route_table" "private_db" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-db-rt-a"
+          + "Owner"     = "tdat"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-db-rt-a"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table.private_db["b"] will be created
+  + resource "aws_route_table" "private_db" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-db-rt-b"
+          + "Owner"     = "tdat"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-db-rt-b"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (11 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-public-rt"
+          + "Owner"     = "tdat"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-public-rt"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.private_app["a"] will be created
+  + resource "aws_route_table_association" "private_app" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.private_app["b"] will be created
+  + resource "aws_route_table_association" "private_app" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.private_db["a"] will be created
+  + resource "aws_route_table_association" "private_db" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.private_db["b"] will be created
+  + resource "aws_route_table_association" "private_db" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public["a"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_route_table_association.public["b"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.network.aws_subnet.private_app["a"] will be created
+  + resource "aws_subnet" "private_app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-app-a"
+          + "Owner"     = "tdat"
+          + "Tier"      = "private-app"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-app-a"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+          + "Tier"        = "private-app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.private_app["b"] will be created
+  + resource "aws_subnet" "private_app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-app-b"
+          + "Owner"     = "tdat"
+          + "Tier"      = "private-app"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-app-b"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+          + "Tier"        = "private-app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.private_db["a"] will be created
+  + resource "aws_subnet" "private_db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.20.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-db-a"
+          + "Owner"     = "tdat"
+          + "Tier"      = "private-db"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-db-a"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+          + "Tier"        = "private-db"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.private_db["b"] will be created
+  + resource "aws_subnet" "private_db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-private-db-b"
+          + "Owner"     = "tdat"
+          + "Tier"      = "private-db"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-private-db-b"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+          + "Tier"        = "private-db"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.public["a"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-public-a"
+          + "Owner"     = "tdat"
+          + "Tier"      = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-public-a"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_subnet.public["b"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-public-b"
+          + "Owner"     = "tdat"
+          + "Tier"      = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-public-b"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.network.aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + tags                                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-vpc"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-vpc"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.rds.aws_db_instance.this will be created
+  + resource "aws_db_instance" "this" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = true
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 7
+      + backup_target                         = (known after apply)
+      + backup_window                         = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = true
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "appdb"
+      + db_subnet_group_name                  = "xbrain-dev-db-subnet-group"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "mysql"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "8.0"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "xbrain-dev-mysql"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + manage_master_user_password           = true
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = (known after apply)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = 3306
+      + publicly_accessible                   = false
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags                                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-mysql"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-mysql"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + timezone                              = (known after apply)
+      + username                              = "db_admin"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # module.rds.aws_db_subnet_group.this will be created
+  + resource "aws_db_subnet_group" "this" {
+      + arn                     = (known after apply)
+      + description             = "Managed by Terraform"
+      + id                      = (known after apply)
+      + name                    = "xbrain-dev-db-subnet-group"
+      + name_prefix             = (known after apply)
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-db-subnet-group"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-db-subnet-group"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # module.security.aws_security_group.bastion will be created
+  + resource "aws_security_group" "bastion" {
+      + arn                    = (known after apply)
+      + description            = "Private bastion security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-bastion-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-bastion-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-bastion-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.be will be created
+  + resource "aws_security_group" "be" {
+      + arn                    = (known after apply)
+      + description            = "Backend ECS tasks security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-be-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-be-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-be-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.ealb will be created
+  + resource "aws_security_group" "ealb" {
+      + arn                    = (known after apply)
+      + description            = "External ALB security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-ealb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-ealb-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-ealb-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.fe will be created
+  + resource "aws_security_group" "fe" {
+      + arn                    = (known after apply)
+      + description            = "Frontend ECS tasks security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-fe-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-fe-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-fe-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.ialb will be created
+  + resource "aws_security_group" "ialb" {
+      + arn                    = (known after apply)
+      + description            = "Internal ALB security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-ialb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-ialb-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-ialb-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.migration will be created
+  + resource "aws_security_group" "migration" {
+      + arn                    = (known after apply)
+      + description            = "Migration task security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-migration-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-migration-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-migration-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.rds will be created
+  + resource "aws_security_group" "rds" {
+      + arn                    = (known after apply)
+      + description            = "RDS security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-rds-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-rds-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-rds-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_security_group.vpce will be created
+  + resource "aws_security_group" "vpce" {
+      + arn                    = (known after apply)
+      + description            = "VPC endpoint security group"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "xbrain-dev-vpce-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-vpce-sg"
+          + "Owner"     = "tdat"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-vpce-sg"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_to_internet_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_to_internet_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS via NAT fallback"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_to_rds will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_to_rds" {
+      + arn                          = (known after apply)
+      + description                  = "Connect bastion to RDS"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 3306
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.bastion_to_vpce will be created
+  + resource "aws_vpc_security_group_egress_rule" "bastion_to_vpce" {
+      + arn                          = (known after apply)
+      + description                  = "Reach VPC interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.be_to_internet_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "be_to_internet_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS via NAT fallback"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.be_to_rds will be created
+  + resource "aws_vpc_security_group_egress_rule" "be_to_rds" {
+      + arn                          = (known after apply)
+      + description                  = "Connect backend to RDS"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 3306
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.be_to_vpce will be created
+  + resource "aws_vpc_security_group_egress_rule" "be_to_vpce" {
+      + arn                          = (known after apply)
+      + description                  = "Reach VPC interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.ealb_to_fe will be created
+  + resource "aws_vpc_security_group_egress_rule" "ealb_to_fe" {
+      + arn                          = (known after apply)
+      + description                  = "Forward traffic to frontend tasks"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 80
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.fe_to_ialb will be created
+  + resource "aws_vpc_security_group_egress_rule" "fe_to_ialb" {
+      + arn                          = (known after apply)
+      + description                  = "Call backend through internal ALB"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 80
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.fe_to_internet_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "fe_to_internet_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS via NAT fallback"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.fe_to_vpce will be created
+  + resource "aws_vpc_security_group_egress_rule" "fe_to_vpce" {
+      + arn                          = (known after apply)
+      + description                  = "Reach VPC interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.ialb_to_be will be created
+  + resource "aws_vpc_security_group_egress_rule" "ialb_to_be" {
+      + arn                          = (known after apply)
+      + description                  = "Forward traffic to backend tasks"
+      + from_port                    = 8080
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 8080
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.migration_to_internet_https will be created
+  + resource "aws_vpc_security_group_egress_rule" "migration_to_internet_https" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTPS via NAT fallback"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.migration_to_rds will be created
+  + resource "aws_vpc_security_group_egress_rule" "migration_to_rds" {
+      + arn                          = (known after apply)
+      + description                  = "Connect migration task to RDS"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 3306
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.migration_to_vpce will be created
+  + resource "aws_vpc_security_group_egress_rule" "migration_to_vpce" {
+      + arn                          = (known after apply)
+      + description                  = "Reach VPC interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.rds_all_egress will be created
+  + resource "aws_vpc_security_group_egress_rule" "rds_all_egress" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Default outbound access for dev RDS"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.vpce_https_outbound will be created
+  + resource "aws_vpc_security_group_egress_rule" "vpce_https_outbound" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow HTTPS outbound from interface endpoints"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                = 443
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.be_from_ialb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "be_from_ialb" {
+      + arn                          = (known after apply)
+      + description                  = "Allow backend traffic from internal ALB"
+      + from_port                    = 8080
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 8080
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.ealb_http will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ealb_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "Allow HTTP from the internet"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                = 80
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.fe_from_ealb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "fe_from_ealb" {
+      + arn                          = (known after apply)
+      + description                  = "Allow frontend traffic from external ALB"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 80
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.ialb_from_fe will be created
+  + resource "aws_vpc_security_group_ingress_rule" "ialb_from_fe" {
+      + arn                          = (known after apply)
+      + description                  = "Allow frontend traffic to internal ALB"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 80
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.rds_from_bastion will be created
+  + resource "aws_vpc_security_group_ingress_rule" "rds_from_bastion" {
+      + arn                          = (known after apply)
+      + description                  = "Allow bastion access to MySQL"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 3306
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.rds_from_be will be created
+  + resource "aws_vpc_security_group_ingress_rule" "rds_from_be" {
+      + arn                          = (known after apply)
+      + description                  = "Allow backend access to MySQL"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 3306
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.rds_from_migration will be created
+  + resource "aws_vpc_security_group_ingress_rule" "rds_from_migration" {
+      + arn                          = (known after apply)
+      + description                  = "Allow migration tasks to MySQL"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 3306
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.vpce_from_bastion will be created
+  + resource "aws_vpc_security_group_ingress_rule" "vpce_from_bastion" {
+      + arn                          = (known after apply)
+      + description                  = "Allow bastion access to interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.vpce_from_be will be created
+  + resource "aws_vpc_security_group_ingress_rule" "vpce_from_be" {
+      + arn                          = (known after apply)
+      + description                  = "Allow backend access to interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.vpce_from_fe will be created
+  + resource "aws_vpc_security_group_ingress_rule" "vpce_from_fe" {
+      + arn                          = (known after apply)
+      + description                  = "Allow frontend access to interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.vpce_from_migration will be created
+  + resource "aws_vpc_security_group_ingress_rule" "vpce_from_migration" {
+      + arn                          = (known after apply)
+      + description                  = "Allow migration tasks access to interface endpoints"
+      + from_port                    = 443
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + to_port                      = 443
+    }
+
+  # module.service_redeploy.data.aws_iam_policy_document.lambda will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "lambda" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "WriteLogs"
+        }
+      + statement {
+          + actions   = [
+              + "ecs:UpdateService",
+            ]
+          + resources = [
+              + "*",
+            ]
+          + sid       = "RedeployServices"
+        }
+    }
+
+  # module.service_redeploy.aws_cloudwatch_event_rule.this will be created
+  + resource "aws_cloudwatch_event_rule" "this" {
+      + arn            = (known after apply)
+      + description    = "Redeploy ECS services after Secrets Manager rotation succeeds."
+      + event_bus_name = "default"
+      + event_pattern  = jsonencode(
+            {
+              + detail      = {
+                  + eventName   = [
+                      + "RotationSucceeded",
+                    ]
+                  + eventSource = [
+                      + "secretsmanager.amazonaws.com",
+                    ]
+                }
+              + detail-type = [
+                  + "AWS Service Event via CloudTrail",
+                ]
+              + source      = [
+                  + "aws.secretsmanager",
+                ]
+            }
+        )
+      + force_destroy  = false
+      + id             = (known after apply)
+      + name           = "xbrain-dev-secret-rotation-succeeded"
+      + name_prefix    = (known after apply)
+      + tags_all       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.service_redeploy.aws_cloudwatch_event_target.this will be created
+  + resource "aws_cloudwatch_event_target" "this" {
+      + arn            = (known after apply)
+      + event_bus_name = "default"
+      + force_destroy  = false
+      + id             = (known after apply)
+      + rule           = "xbrain-dev-secret-rotation-succeeded"
+      + target_id      = "redeploy-ecs-service"
+    }
+
+  # module.service_redeploy.aws_cloudwatch_log_group.this will be created
+  + resource "aws_cloudwatch_log_group" "this" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/lambda/xbrain-dev-secret-rotation-redeploy"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 14
+      + skip_destroy      = false
+      + tags              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "/aws/lambda/xbrain-dev-secret-rotation-redeploy"
+          + "Owner"     = "tdat"
+        }
+      + tags_all          = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "/aws/lambda/xbrain-dev-secret-rotation-redeploy"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+    }
+
+  # module.service_redeploy.aws_iam_role.this will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "xbrain-dev-secret-rotation-redeploy-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-secret-rotation-redeploy-role"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-secret-rotation-redeploy-role"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.service_redeploy.aws_iam_role_policy.this will be created
+  + resource "aws_iam_role_policy" "this" {
+      + id          = (known after apply)
+      + name        = "xbrain-dev-secret-rotation-redeploy-policy"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # module.service_redeploy.aws_lambda_function.this will be created
+  + resource "aws_lambda_function" "this" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "../../modules/service-redeploy/lambda/redeploy-service.zip"
+      + function_name                  = "xbrain-dev-secret-rotation-redeploy"
+      + handler                        = "index.handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = (known after apply)
+      + runtime                        = "python3.12"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "/4zES+cWFjBJFHrDpms4wyFvNTkuo9M6eJIXK0U5oh0="
+      + source_code_size               = (known after apply)
+      + tags                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "xbrain-dev-secret-rotation-redeploy"
+          + "Owner"     = "tdat"
+        }
+      + tags_all                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "xbrain-dev-secret-rotation-redeploy"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = (known after apply)
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # module.service_redeploy.aws_lambda_permission.eventbridge will be created
+  + resource "aws_lambda_permission" "eventbridge" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "xbrain-dev-secret-rotation-redeploy"
+      + id                  = (known after apply)
+      + principal           = "events.amazonaws.com"
+      + source_arn          = (known after apply)
+      + statement_id        = "AllowEventBridgeInvoke"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.interface["ec2messages"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.ec2messages"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-ec2messages"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-ec2messages"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.interface["ecr_api"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.ecr.api"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-ecr-api"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-ecr-api"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.interface["ecr_dkr"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.ecr.dkr"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-ecr-dkr"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-ecr-dkr"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.interface["logs"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.logs"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-logs"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-logs"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.interface["secretsmanager"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.secretsmanager"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-secretsmanager"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-secretsmanager"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.interface["ssm"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.ssm"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-ssm"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-ssm"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.interface["ssmmessages"] will be created
+  + resource "aws_vpc_endpoint" "interface" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = true
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.ssmmessages"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-ssmmessages"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-ssmmessages"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Interface"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # module.vpc_endpoints.aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-1.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "vpce-s3-gateway"
+          + "Owner"     = "tdat"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "vpce-s3-gateway"
+          + "Owner"       = "tdat"
+          + "Project"     = "xbrain"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+Plan: 108 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_db_secret_arn                = (known after apply)
+  + app_db_secret_name               = (known after apply)
+  + bastion_instance_id              = (known after apply)
+  + bastion_private_ip               = (known after apply)
+  + be_repository_url                = (known after apply)
+  + bootstrap_task_definition_family = "xbrain-dev-bootstrap"
+  + db_name                          = "appdb"
+  + db_secret_arn                    = (known after apply)
+  + ealb_dns_name                    = (known after apply)
+  + ecs_be_service_name              = "xbrain-dev-be-svc"
+  + ecs_cluster_name                 = "xbrain-dev-ecs"
+  + ecs_fe_service_name              = "xbrain-dev-fe-svc"
+  + fe_repository_url                = (known after apply)
+  + gitlab_ci_user_arn               = (known after apply)
+  + gitlab_ci_user_name              = "xbrain-dev-gitlab-ci"
+  + gitlab_ci_variables              = {
+      + AWS_DEFAULT_REGION     = "ap-southeast-1"
+      + ECR_BE_REPO            = (known after apply)
+      + ECR_FE_REPO            = (known after apply)
+      + ECS_BE_SERVICE_NAME    = "xbrain-dev-be-svc"
+      + ECS_CLUSTER_NAME       = "xbrain-dev-ecs"
+      + ECS_FE_SERVICE_NAME    = "xbrain-dev-fe-svc"
+      + PRIVATE_APP_SUBNET_IDS = (known after apply)
+    }
+  + ialb_dns_name                    = (known after apply)
+  + master_db_secret_arn             = (known after apply)
+  + private_app_subnet_ids           = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + rds_endpoint                     = (known after apply)
+  + rds_port                         = 3306

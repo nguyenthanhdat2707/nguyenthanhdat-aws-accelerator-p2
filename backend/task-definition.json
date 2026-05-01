@@ -1,0 +1,93 @@
+{
+  "family": "repo-testecs-backend",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "<ecs-task-execution-role-arn>",
+  "taskRoleArn": "<backend-task-role-arn>",
+  "containerDefinitions": [
+    {
+      "name": "backend",
+      "image": "<backend-image-uri>",
+      "essential": true,
+      "portMappings": [
+        {
+          "name": "http",
+          "containerPort": 3200,
+          "hostPort": 3200,
+          "protocol": "tcp",
+          "appProtocol": "http"
+        }
+      ],
+      "environment": [
+        {
+          "name": "PORT",
+          "value": "3200"
+        },
+        {
+          "name": "AWS_REGION",
+          "value": "ap-southeast-1"
+        },
+        {
+          "name": "DB_CONN_LIMIT",
+          "value": "10"
+        },
+        {
+          "name": "S3_BUCKET",
+          "value": "<your-s3-bucket>"
+        },
+        {
+          "name": "S3_PREFIX_AUTHORS",
+          "value": "authors"
+        },
+        {
+          "name": "S3_PREFIX_BOOKS",
+          "value": "books"
+        },
+        {
+          "name": "S3_PRESIGN_EXPIRES_SECONDS",
+          "value": "900"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "DB_HOST",
+          "valueFrom": "<db-secret-arn>:DB_HOST::"
+        },
+        {
+          "name": "DB_PORT",
+          "valueFrom": "<db-secret-arn>:DB_PORT::"
+        },
+        {
+          "name": "DB_USER",
+          "valueFrom": "<db-secret-arn>:DB_USER::"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "valueFrom": "<db-secret-arn>:DB_PASSWORD::"
+        },
+        {
+          "name": "DB_NAME",
+          "valueFrom": "<db-secret-arn>:DB_NAME::"
+        }
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://127.0.0.1:3200/health || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 20
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-create-group": "true",
+          "awslogs-group": "/ecs/repo-testecs-backend",
+          "awslogs-region": "ap-southeast-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
