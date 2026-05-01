@@ -27,8 +27,15 @@ if [[ -f "$app_dir/package.json" ]]; then
     exit 0
   fi
 
+  if [[ -f "$app_dir/package-lock.json" || -f "$app_dir/npm-shrinkwrap.json" ]]; then
+    docker run --rm -v "$PWD/$app_dir:/work" -w /work node:20-alpine \
+      sh -lc "npm ci && npm test"
+    exit 0
+  fi
+
+  echo "No npm lockfile found in $app_dir; falling back to npm install for CI tests." >&2
   docker run --rm -v "$PWD/$app_dir:/work" -w /work node:20-alpine \
-    sh -lc "npm ci && npm test"
+    sh -lc "npm install && npm test"
   exit 0
 fi
 
