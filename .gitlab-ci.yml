@@ -74,13 +74,21 @@ terraform_apply:
 
 fe_test:
   stage: test
+  image: node:20-alpine
+  before_script: []
   script:
-    - bash scripts/ci/run-tests.sh "$FE_CONTEXT"
+    - cd "$FE_CONTEXT"
+    - npm ci
+    - npm test
 
 be_test:
   stage: test
+  image: node:20-alpine
+  before_script: []
   script:
-    - bash scripts/ci/run-tests.sh "$BE_CONTEXT"
+    - cd "$BE_CONTEXT"
+    - npm ci
+    - npm test
 
 local_smoke:
   stage: test
