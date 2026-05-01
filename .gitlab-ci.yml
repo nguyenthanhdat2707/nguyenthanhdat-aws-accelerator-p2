@@ -2,10 +2,10 @@ stages:
   - validate
   - test
   - infra_plan
-  #- infra_apply
-  #- build
-  #- deploy
-  #- smoke
+  # - infra_apply
+  # - build
+  # - deploy
+  # - smoke
 
 variables:
   TF_ROOT: "terraform/envs/dev"
@@ -43,38 +43,6 @@ terraform_validate:
     - terraform -chdir="$TF_ROOT" init -backend=false -input=false
     - terraform -chdir="$TF_ROOT" validate
 
-terraform_plan:
-  stage: infra_plan
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - when: never
-  script:
-    - aws sts get-caller-identity
-    - terraform -chdir="$TF_ROOT" init -input=false
-    - terraform -chdir="$TF_ROOT" plan -input=false -out=tfplan
-  artifacts:
-    paths:
-      - terraform/envs/dev/tfplan
-
-terraform_apply:
-  stage: infra_apply
-  resource_group: dev-infra
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      when: manual
-    - when: never
-  allow_failure: false
-  needs:
-    - job: terraform_plan
-      artifacts: true
-  script:
-    - terraform -chdir="$TF_ROOT" init -input=false
-    - terraform -chdir="$TF_ROOT" apply -input=false tfplan
-    - terraform -chdir="$TF_ROOT" output -json > "$TF_OUTPUTS_FILE"
-  artifacts:
-    paths:
-      - terraform/envs/dev/terraform-outputs.json
-
 fe_test:
   stage: test
   image: node:20-alpine
@@ -98,57 +66,89 @@ local_smoke:
   script:
     - bash scripts/ci/run-smoke-e2e.sh
 
-build_fe:
-  stage: build
+terraform_plan:
+  stage: infra_plan
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - when: never
-  needs:
-    - job: terraform_apply
   script:
-    - bash scripts/ci/build-and-push.sh "$FE_CONTEXT" "$ECR_FE_REPO" "$FE_DOCKERFILE"
+    - aws sts get-caller-identity
+    - terraform -chdir="$TF_ROOT" init -input=false
+    - terraform -chdir="$TF_ROOT" plan -input=false -out=tfplan
+  artifacts:
+    paths:
+      - terraform/envs/dev/tfplan
 
-build_be:
-  stage: build
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - when: never
-  needs:
-    - job: terraform_apply
-  script:
-    - bash scripts/ci/build-and-push.sh "$BE_CONTEXT" "$ECR_BE_REPO" "$BE_DOCKERFILE"
+# terraform_apply:
+#   stage: infra_apply
+#   resource_group: dev-infra
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#       when: manual
+#     - when: never
+#   allow_failure: false
+#   needs:
+#     - job: terraform_plan
+#       artifacts: true
+#   script:
+#     - terraform -chdir="$TF_ROOT" init -input=false
+#     - terraform -chdir="$TF_ROOT" apply -input=false tfplan
+#     - terraform -chdir="$TF_ROOT" output -json > "$TF_OUTPUTS_FILE"
+#   artifacts:
+#     paths:
+#       - terraform/envs/dev/terraform-outputs.json
 
-deploy_be:
-  stage: deploy
-  resource_group: dev-deploy
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - when: never
-  needs:
-    - job: build_be
-  script:
-    - bash scripts/ci/deploy-service.sh "$ECS_BE_SERVICE_NAME" "$BE_CONTAINER_NAME" "$ECR_BE_REPO:$CI_COMMIT_SHORT_SHA"
+# build_fe:
+#   stage: build
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#     - when: never
+#   needs:
+#     - job: terraform_apply
+#   script:
+#     - bash scripts/ci/build-and-push.sh "$FE_CONTEXT" "$ECR_FE_REPO" "$FE_DOCKERFILE"
 
-deploy_fe:
-  stage: deploy
-  resource_group: dev-deploy
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - when: never
-  needs:
-    - job: build_fe
-    - job: deploy_be
-  script:
-    - bash scripts/ci/deploy-service.sh "$ECS_FE_SERVICE_NAME" "$FE_CONTAINER_NAME" "$ECR_FE_REPO:$CI_COMMIT_SHORT_SHA"
+# build_be:
+#   stage: build
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#     - when: never
+#   needs:
+#     - job: terraform_apply
+#   script:
+#     - bash scripts/ci/build-and-push.sh "$BE_CONTEXT" "$ECR_BE_REPO" "$BE_DOCKERFILE"
 
-smoke_after_deploy:
-  stage: smoke
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - when: never
-  needs:
-    - job: deploy_fe
-    - job: terraform_apply
-      artifacts: true
-  script:
-    - bash scripts/ci/smoke-after-deploy.sh
+# deploy_be:
+#   stage: deploy
+#   resource_group: dev-deploy
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#     - when: never
+#   needs:
+#     - job: build_be
+#   script:
+#     - bash scripts/ci/deploy-service.sh "$ECS_BE_SERVICE_NAME" "$BE_CONTAINER_NAME" "$ECR_BE_REPO:$CI_COMMIT_SHORT_SHA"
+
+# deploy_fe:
+#   stage: deploy
+#   resource_group: dev-deploy
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#     - when: never
+#   needs:
+#     - job: build_fe
+#     - job: deploy_be
+#   script:
+#     - bash scripts/ci/deploy-service.sh "$ECS_FE_SERVICE_NAME" "$FE_CONTAINER_NAME" "$ECR_FE_REPO:$CI_COMMIT_SHORT_SHA"
+
+# smoke_after_deploy:
+#   stage: smoke
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#     - when: never
+#   needs:
+#     - job: deploy_fe
+#     - job: terraform_apply
+#       artifacts: true
+#   script:
+#     - bash scripts/ci/smoke-after-deploy.sh
