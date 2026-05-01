@@ -24,7 +24,7 @@ variables:
 default:
   image: alpine:3.20
   tags:
-    - shell
+    - docker
   before_script:
     - apk add --no-cache bash curl unzip jq aws-cli docker-cli
     - curl -fsSLo /tmp/terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
