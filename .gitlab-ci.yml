@@ -26,13 +26,14 @@ default:
   tags:
     - docker
   before_script:
-    - apk add --no-cache bash curl unzip jq aws-cli docker-cli docker-cli-compose
+    - apk add --no-cache bash curl unzip jq aws-cli docker-cli docker-cli-compose iproute2
     - curl -fsSLo /tmp/terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
     - unzip -o /tmp/terraform.zip -d /usr/local/bin
     - terraform version
     - aws --version
     - docker --version
     - docker compose version
+    - ip route
     - bash scripts/ci/assert-runner-tools.sh bash aws jq docker terraform
 
 terraform_validate:
