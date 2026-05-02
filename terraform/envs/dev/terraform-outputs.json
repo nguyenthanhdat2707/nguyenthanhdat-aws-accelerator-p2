@@ -1,0 +1,135 @@
+{
+  "app_db_secret_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:secretsmanager:ap-southeast-1:728033416182:secret:xbrain-dev/db/app-OYg16Q"
+  },
+  "app_db_secret_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev/db/app"
+  },
+  "bastion_instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-01eccb8eeb3d4980a"
+  },
+  "bastion_private_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "10.0.10.52"
+  },
+  "be_repository_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "728033416182.dkr.ecr.ap-southeast-1.amazonaws.com/xbrain-dev-be"
+  },
+  "bootstrap_task_definition_family": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev-bootstrap"
+  },
+  "db_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "appdb"
+  },
+  "db_secret_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:secretsmanager:ap-southeast-1:728033416182:secret:xbrain-dev/db/app-OYg16Q"
+  },
+  "ealb_dns_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev-ealb-580310816.ap-southeast-1.elb.amazonaws.com"
+  },
+  "ecs_be_service_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev-be-svc"
+  },
+  "ecs_cluster_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev-ecs"
+  },
+  "ecs_fe_service_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev-fe-svc"
+  },
+  "fe_repository_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "728033416182.dkr.ecr.ap-southeast-1.amazonaws.com/xbrain-dev-fe"
+  },
+  "gitlab_ci_user_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:iam::728033416182:user/xbrain-dev-gitlab-ci"
+  },
+  "gitlab_ci_user_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev-gitlab-ci"
+  },
+  "gitlab_ci_variables": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "AWS_DEFAULT_REGION": "string",
+        "ECR_BE_REPO": "string",
+        "ECR_FE_REPO": "string",
+        "ECS_BE_SERVICE_NAME": "string",
+        "ECS_CLUSTER_NAME": "string",
+        "ECS_FE_SERVICE_NAME": "string",
+        "PRIVATE_APP_SUBNET_IDS": "string"
+      }
+    ],
+    "value": {
+      "AWS_DEFAULT_REGION": "ap-southeast-1",
+      "ECR_BE_REPO": "728033416182.dkr.ecr.ap-southeast-1.amazonaws.com/xbrain-dev-be",
+      "ECR_FE_REPO": "728033416182.dkr.ecr.ap-southeast-1.amazonaws.com/xbrain-dev-fe",
+      "ECS_BE_SERVICE_NAME": "xbrain-dev-be-svc",
+      "ECS_CLUSTER_NAME": "xbrain-dev-ecs",
+      "ECS_FE_SERVICE_NAME": "xbrain-dev-fe-svc",
+      "PRIVATE_APP_SUBNET_IDS": "subnet-0cdfd2f1053895684,subnet-0f6754353ad66a13d"
+    }
+  },
+  "ialb_dns_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "internal-xbrain-dev-ialb-965428532.ap-southeast-1.elb.amazonaws.com"
+  },
+  "master_db_secret_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:secretsmanager:ap-southeast-1:728033416182:secret:rds!db-92efaeb6-d917-484b-94ae-78bd7d857830-H4buPF"
+  },
+  "private_app_subnet_ids": {
+    "sensitive": false,
+    "type": [
+      "tuple",
+      [
+        "string",
+        "string"
+      ]
+    ],
+    "value": [
+      "subnet-0cdfd2f1053895684",
+      "subnet-0f6754353ad66a13d"
+    ]
+  },
+  "rds_endpoint": {
+    "sensitive": false,
+    "type": "string",
+    "value": "xbrain-dev-mysql.c3q4ywm6a5hc.ap-southeast-1.rds.amazonaws.com"
+  },
+  "rds_port": {
+    "sensitive": false,
+    "type": "number",
+    "value": 3306
+  }
+}

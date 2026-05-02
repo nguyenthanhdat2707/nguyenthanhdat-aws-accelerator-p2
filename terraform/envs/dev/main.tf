@@ -11,7 +11,7 @@ locals {
   app_secret_stack_name          = "${local.name_prefix}-app-secret"
   app_secret_rotation_stack_name = "${local.name_prefix}-app-secret-rotation"
   app_secret_rotation_lambda     = "${local.name_prefix}-app-secret-rotation"
-  password_exclude_characters    = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+  password_exclude_characters    = "\"'`\\"
 }
 
 check "distinct_db_users" {
