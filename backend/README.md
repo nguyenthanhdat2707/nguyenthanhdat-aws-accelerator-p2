@@ -39,7 +39,7 @@ backend/
 │   └── s3Service.js      # S3 upload/delete/presign helpers
 ├── routes/
 │   └── index.js          # API route definitions
-├── db.sql                # Database schema and seed data
+├── db.sql                # Local Docker MySQL schema and seed data
 ├── Dockerfile            # Multi-stage Docker build
 └── package.json
 ```
@@ -105,6 +105,8 @@ npm install
 ```bash
 mysql -u root -p < db.sql
 ```
+
+`db.sql` is only for the local MySQL workflow. Cloud RDS schema and seed data are managed by Flyway migrations in `../database/flyway/sql`.
 
 3. Configure environment variables (create `.env` file)
 

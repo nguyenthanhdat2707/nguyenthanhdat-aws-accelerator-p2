@@ -8,6 +8,7 @@ Dev-grade AWS Terraform stack and GitLab CI/CD for a frontend and backend runnin
 - External ALB for FE, internal ALB for BE, ECS cluster, FE/BE services, CloudWatch log groups, ECS Exec support.
 - Private RDS MySQL with an AWS-managed master secret, a separate app-user secret in Secrets Manager, VPC endpoints for ECR/Logs/Secrets/SSM, and a private SSM-only bastion.
 - One-off ECS bootstrap task that creates or repairs the database app user before services are deployed.
+- Flyway migrations packaged as a dedicated container image and executed as a one-off ECS task to create tables and load test data into RDS.
 - Secrets Manager single-user rotation for the app-user secret, plus EventBridge-triggered ECS redeploys after rotation succeeds.
 - GitLab CI/CD pipeline to validate Terraform, run FE/BE tests, build and push images to ECR, then deploy BE and FE.
 
@@ -26,6 +27,7 @@ terraform/
     ├── ecs-cluster
     ├── ecs-service
     ├── iam
+    ├── migration-task
     ├── network
     ├── rds
     ├── secrets
@@ -48,7 +50,7 @@ Notes:
 - The RDS master password is managed by AWS Secrets Manager through Amazon RDS, not stored in `terraform.tfvars`.
 - `terraform apply` now runs an idempotent ECS bootstrap task to create or repair the app DB user before the FE/BE services are created. The machine running Terraform needs `aws` and `jq` installed and valid AWS credentials.
 - The app-user secret uses single-user rotation. On the first apply Terraform only configures the rotation function and runs the `testSecret` step; it does not force an immediate password rotation during provisioning.
-- The migration task is intentionally disabled in the current `dev` environment wiring so the stack stays focused on provisioning AWS infrastructure first.
+- The migration task is active in the current `dev` environment. Terraform provisions the task definition, and CI runs it with the Flyway image after the infrastructure apply finishes.
 
 ## GitLab CI/CD variables
 
@@ -69,6 +71,8 @@ Terraform still exposes the values below in case you want to inspect them or run
 - `ECS_CLUSTER_NAME`
 - `ECS_FE_SERVICE_NAME`
 - `ECS_BE_SERVICE_NAME`
+- `MIGRATION_TASK_DEFINITION_FAMILY`
+- `MIGRATION_SG_ID`
 - `PRIVATE_APP_SUBNET_IDS`
 
 Populate them directly from Terraform outputs:
@@ -77,4 +81,6 @@ Populate them directly from Terraform outputs:
 terraform -chdir=terraform/envs/dev output -json gitlab_ci_variables
 ```
 
-Backend tasks consume the app-user secret via ECS secret injection, and EventBridge forces a new backend deployment after each successful secret rotation. The repository still contains the reusable migration task module and helper script, but they are not wired into the active `dev` environment or CI/CD flow right now.
+Backend tasks consume the app-user secret via ECS secret injection, EventBridge forces a new backend deployment after each successful secret rotation, and the CI pipeline runs Flyway migrations against RDS before the backend deploy begins.
+
+Cloud database migrations live under `database/flyway/sql`. The legacy `backend/db.sql` file remains for local Docker-based MySQL initialization only.

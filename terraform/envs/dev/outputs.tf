@@ -70,6 +70,10 @@ output "bootstrap_task_definition_family" {
   value = module.bootstrap_task.task_definition_family
 }
 
+output "migration_task_definition_family" {
+  value = module.migration_task.task_definition_family
+}
+
 output "gitlab_ci_user_name" {
   value = module.iam.gitlab_ci_user_name
 }
@@ -80,12 +84,14 @@ output "gitlab_ci_user_arn" {
 
 output "gitlab_ci_variables" {
   value = {
-    AWS_DEFAULT_REGION     = var.region
-    ECR_FE_REPO            = module.ecr.fe_repository_url
-    ECR_BE_REPO            = module.ecr.be_repository_url
-    ECS_CLUSTER_NAME       = module.ecs.cluster_name
-    ECS_FE_SERVICE_NAME    = module.ecs.fe_service_name
-    ECS_BE_SERVICE_NAME    = module.ecs.be_service_name
-    PRIVATE_APP_SUBNET_IDS = join(",", module.network.private_app_subnet_ids)
+    AWS_DEFAULT_REGION               = var.region
+    ECR_FE_REPO                      = module.ecr.fe_repository_url
+    ECR_BE_REPO                      = module.ecr.be_repository_url
+    ECS_CLUSTER_NAME                 = module.ecs.cluster_name
+    ECS_FE_SERVICE_NAME              = module.ecs.fe_service_name
+    ECS_BE_SERVICE_NAME              = module.ecs.be_service_name
+    MIGRATION_TASK_DEFINITION_FAMILY = module.migration_task.task_definition_family
+    MIGRATION_SG_ID                  = module.security.migration_sg_id
+    PRIVATE_APP_SUBNET_IDS           = join(",", module.network.private_app_subnet_ids)
   }
 }

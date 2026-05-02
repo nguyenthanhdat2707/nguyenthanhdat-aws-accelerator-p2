@@ -49,7 +49,7 @@ resource "aws_ecs_task_definition" "this" {
       secrets = [
         for env_name, secret_key in local.flyway_secret_envs : {
           name      = env_name
-          valueFrom = "${var.master_secret_arn}:${secret_key}::"
+          valueFrom = "${var.app_secret_arn}:${secret_key}::"
         }
       ]
       logConfiguration = {

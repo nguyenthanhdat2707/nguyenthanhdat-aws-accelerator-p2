@@ -12,6 +12,7 @@ COMPOSE_FILE="$PROJECT_DIR/docker-compose.yml"
 
 export VITE_API_URL="${VITE_API_URL:-/api}"
 export NGINX_API_UPSTREAM="${NGINX_API_UPSTREAM:-http://backend:8080}"
+export FRONTEND_HOST_PORT="${FRONTEND_HOST_PORT:-9090}"
 
 MYSQL_CONTAINER="repo_testecs_mysql"
 BACKEND_CONTAINER="repo_testecs_backend"
@@ -40,12 +41,12 @@ detect_smoke_base_url() {
       exit 1
     fi
 
-    echo "http://${gateway}:9090"
+    echo "http://${gateway}:${FRONTEND_HOST_PORT}"
     return
   fi
 
   # Khi chạy trực tiếp trên máy local/runner host.
-  echo "http://127.0.0.1:9090"
+  echo "http://127.0.0.1:${FRONTEND_HOST_PORT}"
 }
 
 cleanup() {
@@ -120,6 +121,7 @@ BASE_URL="$(detect_smoke_base_url)"
 echo "Using compose file: $COMPOSE_FILE"
 echo "Using VITE_API_URL=$VITE_API_URL"
 echo "Using NGINX_API_UPSTREAM=$NGINX_API_UPSTREAM"
+echo "Using FRONTEND_HOST_PORT=$FRONTEND_HOST_PORT"
 echo "Using BASE_URL=$BASE_URL"
 
 echo "Checking DB init file..."

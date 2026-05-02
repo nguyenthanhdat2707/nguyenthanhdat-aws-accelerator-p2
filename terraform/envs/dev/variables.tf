@@ -119,7 +119,6 @@ variable "log_retention_days" {
   type = number
 }
 
-/*
 variable "migration_image" {
   type    = string
   default = "flyway/flyway:10-alpine"
@@ -134,7 +133,6 @@ variable "migration_memory" {
   type    = number
   default = 512
 }
-*/
 
 variable "tags" {
   type = map(string)

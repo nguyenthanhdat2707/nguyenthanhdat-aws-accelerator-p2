@@ -14,6 +14,8 @@ variables:
   BE_CONTEXT: "backend"
   FE_DOCKERFILE: "frontend/Dockerfile"
   BE_DOCKERFILE: "backend/Dockerfile"
+  MIGRATION_CONTEXT: "database/flyway"
+  MIGRATION_DOCKERFILE: "database/flyway/Dockerfile"
   FE_CONTAINER_NAME: "fe"
   BE_CONTAINER_NAME: "be"
   VITE_API_URL: "/api"
@@ -125,6 +127,33 @@ build_be:
     - eval "$(bash scripts/ci/export-tf-output-env.sh)"
     - bash scripts/ci/build-and-push.sh "$BE_CONTEXT" "$ECR_BE_REPO" "$BE_DOCKERFILE"
 
+build_migration:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - when: never
+  needs:
+    - job: terraform_apply
+      artifacts: true
+  script:
+    - eval "$(bash scripts/ci/export-tf-output-env.sh)"
+    - bash scripts/ci/build-and-push.sh "$MIGRATION_CONTEXT" "$ECR_BE_REPO" "$MIGRATION_DOCKERFILE" "flyway-$CI_COMMIT_SHORT_SHA" "flyway-latest"
+
+migrate_db:
+  stage: deploy
+  resource_group: dev-deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - when: never
+  needs:
+    - job: build_migration
+    - job: terraform_apply
+      artifacts: true
+  script:
+    - eval "$(bash scripts/ci/export-tf-output-env.sh)"
+    - export MIGRATION_IMAGE="$ECR_BE_REPO:flyway-$CI_COMMIT_SHORT_SHA"
+    - bash scripts/ci/run-migration.sh
+
 deploy_be:
   stage: deploy
   resource_group: dev-deploy
@@ -133,6 +162,7 @@ deploy_be:
     - when: never
   needs:
     - job: build_be
+    - job: migrate_db
     - job: terraform_apply
       artifacts: true
   script:

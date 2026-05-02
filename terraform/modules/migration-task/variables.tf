@@ -38,7 +38,7 @@ variable "db_name" {
   type = string
 }
 
-variable "master_secret_arn" {
+variable "app_secret_arn" {
   type = string
 }
 

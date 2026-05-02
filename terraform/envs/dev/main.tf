@@ -180,7 +180,6 @@ module "ecs" {
   ]
 }
 
-/*
 module "migration_task" {
   source = "../../modules/migration-task"
 
@@ -194,13 +193,12 @@ module "migration_task" {
   db_endpoint           = module.rds.endpoint
   db_port               = module.rds.port
   db_name               = module.rds.db_name
-  master_secret_arn     = module.rds.master_user_secret_arn
+  app_secret_arn        = module.app_secret.secret_arn
   execution_role_arn    = module.iam.ecs_task_execution_role_arn
   task_role_arn         = module.iam.ecs_task_role_arn
   log_retention_days    = var.log_retention_days
   tags                  = var.tags
 }
-*/
 
 module "bootstrap_task" {
   source = "../../modules/bootstrap-task"
