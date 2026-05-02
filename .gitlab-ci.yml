@@ -17,7 +17,7 @@ variables:
   FE_CONTAINER_NAME: "fe"
   BE_CONTAINER_NAME: "be"
   VITE_API_URL: "/api"
-  NGINX_API_UPSTREAM: "http://backend:3200"
+  NGINX_API_UPSTREAM: "http://backend:8080"
   AWS_PAGER: ""
   DOCKER_BUILDKIT: "0"
 
