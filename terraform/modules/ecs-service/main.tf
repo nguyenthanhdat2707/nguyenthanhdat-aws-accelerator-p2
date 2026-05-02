@@ -10,7 +10,7 @@ locals {
     DB_HOST     = "host"
     DB_PORT     = "port"
     DB_NAME     = "dbname"
-    DB_USERNAME = "username"
+    DB_USER     = "username"
     DB_PASSWORD = "password"
   }
 }

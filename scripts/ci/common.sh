@@ -22,13 +22,35 @@ require_env() {
 }
 
 ecr_registry() {
-  require_env AWS_ACCOUNT_ID AWS_DEFAULT_REGION
-  printf '%s.dkr.ecr.%s.amazonaws.com\n' "$AWS_ACCOUNT_ID" "$AWS_DEFAULT_REGION"
+  local registry_ref="${1:-}"
+  local account_id
+
+  require_env AWS_DEFAULT_REGION
+
+  if [[ -n "$registry_ref" ]]; then
+    printf '%s\n' "${registry_ref%%/*}"
+    return 0
+  fi
+
+  if [[ -n "${AWS_ACCOUNT_ID:-}" ]]; then
+    printf '%s.dkr.ecr.%s.amazonaws.com\n' "$AWS_ACCOUNT_ID" "$AWS_DEFAULT_REGION"
+    return 0
+  fi
+
+  account_id="$(aws sts get-caller-identity --query Account --output text)"
+
+  if [[ -z "$account_id" || "$account_id" == "None" ]]; then
+    echo "Unable to resolve AWS account ID for ECR login." >&2
+    exit 1
+  fi
+
+  printf '%s.dkr.ecr.%s.amazonaws.com\n' "$account_id" "$AWS_DEFAULT_REGION"
 }
 
 ecr_login() {
   require_cmd aws docker
-  aws ecr get-login-password | docker login --username AWS --password-stdin "$(ecr_registry)"
+  require_env AWS_DEFAULT_REGION
+  aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$(ecr_registry "${1:-}")"
 }
 
 task_definition_json() {

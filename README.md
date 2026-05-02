@@ -57,11 +57,12 @@ Required AWS credentials on the self-managed runner:
 - `AWS_ACCESS_KEY_ID`
 - `AWS_SECRET_ACCESS_KEY`
 - `AWS_DEFAULT_REGION`
-- `AWS_ACCOUNT_ID`
 
 The stack creates a dev IAM user for GitLab deploys. Create access keys for that user separately and store them in GitLab CI/CD variables.
 
-Required deploy variables:
+Deploy metadata is derived automatically from Terraform outputs after `terraform_apply`, so the pipeline no longer needs manual GitLab variables for ECR repos or ECS names.
+
+Terraform still exposes the values below in case you want to inspect them or run the scripts manually:
 
 - `ECR_FE_REPO`
 - `ECR_BE_REPO`

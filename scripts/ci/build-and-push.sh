@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/common.sh"
 
 require_cmd aws docker
-require_env AWS_DEFAULT_REGION AWS_ACCOUNT_ID CI_COMMIT_SHORT_SHA
+require_env AWS_DEFAULT_REGION CI_COMMIT_SHORT_SHA
 
 build_context="${1:?usage: build-and-push.sh <context_dir> <repo_uri> [dockerfile_path]}"
 repo_uri="${2:?usage: build-and-push.sh <context_dir> <repo_uri> [dockerfile_path]}"
@@ -22,7 +22,7 @@ if [[ ! -f "$dockerfile_path" ]]; then
   exit 1
 fi
 
-ecr_login
+ecr_login "$repo_uri"
 
 sha_image="${repo_uri}:${CI_COMMIT_SHORT_SHA}"
 latest_image="${repo_uri}:latest"

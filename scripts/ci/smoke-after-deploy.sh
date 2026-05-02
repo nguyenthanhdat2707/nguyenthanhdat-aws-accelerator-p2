@@ -7,7 +7,7 @@ source "$SCRIPT_DIR/common.sh"
 
 require_cmd curl jq
 
-outputs_file="${TERRAFORM_OUTPUTS_FILE:-terraform/envs/dev/terraform-outputs.json}"
+outputs_file="${TERRAFORM_OUTPUTS_FILE:-${TF_OUTPUTS_FILE:-terraform/envs/dev/terraform-outputs.json}}"
 base_url="${APP_BASE_URL:-}"
 
 if [[ -z "$base_url" && -n "${EALB_DNS_NAME:-}" ]]; then
