@@ -75,9 +75,11 @@ terraform_plan:
     - aws sts get-caller-identity
     - terraform -chdir="$TF_ROOT" init -input=false
     - terraform -chdir="$TF_ROOT" plan -input=false -out=tfplan
+    - ls -la terraform/modules/service-redeploy/lambda/
   artifacts:
     paths:
       - terraform/envs/dev/tfplan
+      - terraform/modules/service-redeploy/lambda/redeploy-service.zip
 
 terraform_apply:
   stage: infra_apply
