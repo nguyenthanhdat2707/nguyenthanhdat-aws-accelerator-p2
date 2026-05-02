@@ -14,8 +14,8 @@
       "portMappings": [
         {
           "name": "http",
-          "containerPort": 3200,
-          "hostPort": 3200,
+          "containerPort": 8080,
+          "hostPort": 8080,
           "protocol": "tcp",
           "appProtocol": "http"
         }
@@ -23,7 +23,7 @@
       "environment": [
         {
           "name": "PORT",
-          "value": "3200"
+          "value": "8080"
         },
         {
           "name": "AWS_REGION",
@@ -73,7 +73,7 @@
         }
       ],
       "healthCheck": {
-        "command": ["CMD-SHELL", "curl -f http://127.0.0.1:3200/health || exit 1"],
+        "command": ["CMD-SHELL", "curl -f http://127.0.0.1:8080/health || exit 1"],
         "interval": 30,
         "timeout": 5,
         "retries": 3,
