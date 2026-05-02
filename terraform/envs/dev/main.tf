@@ -93,6 +93,8 @@ module "app_secret" {
   db_instance_identifier = module.rds.identifier
   app_username           = var.app_user.username
   exclude_characters     = local.password_exclude_characters
+  host                   = module.rds.endpoint
+  port                   = module.rds.port
 }
 
 module "iam" {

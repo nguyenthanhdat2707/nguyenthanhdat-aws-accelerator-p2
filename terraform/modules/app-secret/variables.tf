@@ -30,3 +30,11 @@ variable "password_length" {
 variable "exclude_characters" {
   type = string
 }
+
+variable "host" {
+  type = string
+}
+
+variable "port" {
+  type = number
+}

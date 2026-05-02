@@ -14,6 +14,8 @@ resource "aws_cloudformation_stack" "this" {
               username = var.app_username
               engine   = "mysql"
               dbname   = var.db_name
+              host     = var.host
+              port     = var.port
             })
             GenerateStringKey = "password"
             PasswordLength    = var.password_length
