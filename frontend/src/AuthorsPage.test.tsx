@@ -54,8 +54,8 @@ const authors = [
     name: "Jane Austen",
     birthday: "1775-12-16",
     bio: "English novelist",
-    imageUrl: null,
-    imageKey: null,
+    imageUrl: "https://signed.example/authors/jane.png",
+    imageKey: "authors/jane.png",
     createdAt: "2024-05-29",
     updatedAt: "2024-05-29",
   },
@@ -100,6 +100,10 @@ describe("AuthorsPage", () => {
     );
 
     expect(await screen.findByText("Jane Austen")).toBeInTheDocument();
+    expect(await screen.findByAltText("Jane Austen")).toHaveAttribute(
+      "src",
+      "https://signed.example/authors/jane.png"
+    );
     expect(fetchMock).toHaveBeenCalledWith("/api/authors");
   });
 });

@@ -1,9 +1,30 @@
 import s3 from "../configs/s3.js";
 import { v4 as uuidv4 } from "uuid";
 
-const DEFAULT_SIGNED_URL_TTL_SECONDS = Number(
-   process.env.S3_PRESIGN_EXPIRES_SECONDS || 900
-);
+const DEFAULT_SIGNED_URL_TTL_SECONDS = 900;
+
+const getBucketName = () =>
+   process.env.S3_BUCKET || process.env.S3_BUCKET_NAME || null;
+
+const requireBucketName = () => {
+   const bucketName = getBucketName();
+
+   if (!bucketName) {
+      throw new Error("S3 bucket is not configured");
+   }
+
+   return bucketName;
+};
+
+const getSignedUrlTtlSeconds = () => {
+   const configuredTtl = Number(process.env.S3_PRESIGN_EXPIRES_SECONDS);
+
+   if (Number.isFinite(configuredTtl) && configuredTtl > 0) {
+      return configuredTtl;
+   }
+
+   return DEFAULT_SIGNED_URL_TTL_SECONDS;
+};
 
 const normalizePrefix = (prefix) => String(prefix || "").replace(/^\/+|\/+$/g, "");
 
@@ -23,11 +44,12 @@ const buildObjectKey = (prefix, originalName) => {
 };
 
 export const uploadFile = async ({ file, prefix }) => {
+   const bucketName = requireBucketName();
    const key = buildObjectKey(prefix, file.originalname);
 
    await s3
       .putObject({
-         Bucket: process.env.S3_BUCKET,
+         Bucket: bucketName,
          Key: key,
          Body: file.buffer,
          ContentType: file.mimetype,
@@ -39,7 +61,7 @@ export const uploadFile = async ({ file, prefix }) => {
 
 export const generatePresignedGetUrl = async (
    objectKey,
-   expiresIn = DEFAULT_SIGNED_URL_TTL_SECONDS
+   expiresIn = getSignedUrlTtlSeconds()
 ) => {
    if (!objectKey) {
       return null;
@@ -49,8 +71,10 @@ export const generatePresignedGetUrl = async (
       return objectKey;
    }
 
+   const bucketName = requireBucketName();
+
    return s3.getSignedUrlPromise("getObject", {
-      Bucket: process.env.S3_BUCKET,
+      Bucket: bucketName,
       Key: objectKey,
       Expires: expiresIn,
    });
@@ -61,9 +85,11 @@ export const deleteFileByKey = async (objectKey) => {
       return;
    }
 
+   const bucketName = requireBucketName();
+
    await s3
       .deleteObject({
-         Bucket: process.env.S3_BUCKET,
+         Bucket: bucketName,
          Key: objectKey,
       })
       .promise();

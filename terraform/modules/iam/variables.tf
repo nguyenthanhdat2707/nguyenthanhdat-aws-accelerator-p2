@@ -22,6 +22,10 @@ variable "be_repo_arn" {
   type = string
 }
 
+variable "upload_bucket_arn" {
+  type = string
+}
+
 variable "tags" {
   type = map(string)
 }

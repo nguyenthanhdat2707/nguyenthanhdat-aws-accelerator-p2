@@ -1,12 +1,13 @@
 project     = "xbrain"
 environment = "dev"
-region      = "ap-southeast-1"
+region      = "us-west-2"
+
+
 
 azs = [
-  "ap-southeast-1a",
-  "ap-southeast-1b"
+  "us-west-2a",
+  "us-west-2b"
 ]
-
 vpc_cidr = "10.0.0.0/16"
 
 subnet_cidrs = {

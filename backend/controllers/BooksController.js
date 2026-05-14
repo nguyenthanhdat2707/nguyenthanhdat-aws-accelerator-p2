@@ -1,6 +1,6 @@
 import db from "../configs/db.js";
 import { logger } from "../configs/logger.js";
-import multer from "multer";
+import imageUpload from "../middleware/imageUpload.js";
 import {
    deleteFileByKey,
    generatePresignedGetUrl,
@@ -12,7 +12,7 @@ function BooksController() { }
 const getQuery = `SELECT b.id as id, b.title as title, b.releaseDate as releaseDate, b.description as description, b.pages as pages, b.imageUrl as imageUrl,
  b.createdAt as createdAt, b.updatedAt as updatedAt, a.id as authorId, a.name as name, a.birthday as birthday, a.bio as bio, a.imageUrl as authorImageUrl FROM book b INNER JOIN author a on b.authorId = a.id`;
 
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = imageUpload;
 
 const queryAsync = (query, params = []) =>
    new Promise((resolve, reject) => {

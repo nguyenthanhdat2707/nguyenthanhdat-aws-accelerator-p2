@@ -55,8 +55,8 @@ const books = [
     releaseDate: "1813-01-28",
     description: "Novel of manners",
     pages: 224,
-    imageUrl: null,
-    imageKey: null,
+    imageUrl: "https://signed.example/books/pride.png",
+    imageKey: "books/pride.png",
     createdAt: "2024-05-29",
     updatedAt: "2024-05-29",
     authorId: 3,
@@ -125,6 +125,9 @@ describe("BooksPage", () => {
 
     expect(await screen.findByText("Pride and Prejudice")).toBeInTheDocument();
     expect(await screen.findByText("Jane Austen")).toBeInTheDocument();
+    expect(
+      await screen.findByAltText("Pride and Prejudice")
+    ).toHaveAttribute("src", "https://signed.example/books/pride.png");
 
     expect(fetchMock.mock.calls.map(([url]) => String(url)).sort()).toEqual([
       "/api/authors",

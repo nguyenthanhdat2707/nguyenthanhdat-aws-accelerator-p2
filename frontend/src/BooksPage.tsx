@@ -1,6 +1,7 @@
 import { Alert, Button, Table } from "antd";
 import "./App.css";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { IconEdit } from "./components/IconEdit";
 import { IconDelete } from "./components/IconDelete";
 import { IconView } from "./components/IconView";
@@ -12,11 +13,22 @@ import { Book, BookDTO } from "./models/Books";
 import { Author } from "./models/Author";
 import { API_URL, getErrorMessage, readJson } from "./api";
 
+type BookTableRow = BookDTO & {
+   key: number;
+   image: ReactNode;
+   actions: ReactNode;
+};
+
 const columns = [
    {
       title: "ID",
       dataIndex: "id",
       key: "id",
+   },
+   {
+      title: "Cover",
+      dataIndex: "image",
+      key: "image",
    },
    {
       title: "Title",
@@ -58,7 +70,7 @@ const columns = [
 function BooksPage() {
    const [books, setBooks] = useState<Book[]>([]);
    const [authors, setAuthors] = useState<Author[]>([]);
-   const [dataSource, setDataSource] = useState<BookDTO[]>([]);
+   const [dataSource, setDataSource] = useState<BookTableRow[]>([]);
    const [activeBook, setActiveBook] = useState<Book>();
    const [isAddEditModalOpen, setIsAddEditModalOpen] = useState(false);
    const [isViewModalOpen, setIsViewModalOpen] = useState(false);
@@ -234,13 +246,28 @@ function BooksPage() {
       setIsDeleteModalOpen(true);
    };
 
+   const renderBookImage = (book: Book) => {
+      if (!book.imageUrl) {
+         return <span className="text-gray-400">No image</span>;
+      }
+
+      return (
+         <img
+            src={book.imageUrl}
+            alt={book.title}
+            className="h-16 w-12 rounded border bg-gray-50 object-cover"
+         />
+      );
+   };
+
    const formatBooksForDisplay = (nextBooks: Book[]) => {
-      const nextDataSource: BookDTO[] = [];
+      const nextDataSource: BookTableRow[] = [];
 
       for (const book of nextBooks) {
          const bookObj = {
             key: book.id,
             id: book.id,
+            image: renderBookImage(book),
             title: book.title,
             releaseDate: book.releaseDate,
             description: book.description,

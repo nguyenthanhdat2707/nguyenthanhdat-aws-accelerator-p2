@@ -3,8 +3,8 @@ export interface Author {
    name: string;
    birthday: string;
    bio: string;
-   imageKey?: string;
-   imageUrl?: string;
+   imageKey?: string | null;
+   imageUrl?: string | null;
    createdAt: string;
    updatedAt: string;
 }

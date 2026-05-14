@@ -1,6 +1,6 @@
 import db from "../configs/db.js";
 import { logger } from "../configs/logger.js";
-import multer from "multer";
+import imageUpload from "../middleware/imageUpload.js";
 import {
    deleteFileByKey,
    generatePresignedGetUrl,
@@ -11,7 +11,7 @@ function AuthorsController() { }
 
 const getQuery = "SELECT * FROM author";
 
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = imageUpload;
 
 const queryAsync = (query, params = []) =>
    new Promise((resolve, reject) => {

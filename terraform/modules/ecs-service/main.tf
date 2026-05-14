@@ -97,6 +97,32 @@ resource "aws_ecs_task_definition" "be" {
           protocol      = "tcp"
         }
       ]
+      environment = [
+        {
+          name  = "PORT"
+          value = tostring(var.be_port)
+        },
+        {
+          name  = "AWS_REGION"
+          value = var.region
+        },
+        {
+          name  = "S3_BUCKET"
+          value = var.upload_bucket_name
+        },
+        {
+          name  = "S3_PREFIX_BOOKS"
+          value = var.s3_prefix_books
+        },
+        {
+          name  = "S3_PREFIX_AUTHORS"
+          value = var.s3_prefix_authors
+        },
+        {
+          name  = "S3_PRESIGN_EXPIRES_SECONDS"
+          value = tostring(var.s3_presign_expires_seconds)
+        }
+      ]
       secrets = [
         for env_name, secret_key in local.db_secret_env : {
           name      = env_name

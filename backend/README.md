@@ -72,6 +72,7 @@ Create a `.env` file in the backend directory with the following variables:
 PORT=3200
 AWS_REGION=ap-southeast-1
 S3_BUCKET=your-bucket-name
+# S3_BUCKET_NAME is also accepted as a fallback for older environments.
 S3_PREFIX_AUTHORS=authors
 S3_PREFIX_BOOKS=books
 S3_PRESIGN_EXPIRES_SECONDS=900
@@ -91,6 +92,8 @@ DB_CONN_LIMIT=10
 
 When `DB_SECRET_ARN` or `DB_SECRET_ID` is set, database config is read from Secrets Manager first, then falls back to normal `DB_*` environment variables.
 Expected secret JSON keys: `DB_HOST`, `DB_PORT`, `DB_USER` (or `username`/`appuser`), `DB_PASSWORD`, `DB_NAME`, `DB_CONN_LIMIT`.
+
+Book and author image uploads use multipart form data field `image`, keep only the S3 object key in MySQL, and return a pre-signed display URL as `imageUrl` plus the raw key as `imageKey`. Images must use an `image/*` MIME type and be 5MB or smaller.
 
 ## Installation
 

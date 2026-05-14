@@ -7,6 +7,7 @@ Dev-grade AWS Terraform stack and GitLab CI/CD for a frontend and backend runnin
 - VPC with 2 AZs, public/private-app/private-db subnets, IGW, per-AZ NAT gateways, and route tables.
 - External ALB for FE, internal ALB for BE, ECS cluster, FE/BE services, CloudWatch log groups, ECS Exec support.
 - Private RDS MySQL with an AWS-managed master secret, a separate app-user secret in Secrets Manager, VPC endpoints for ECR/Logs/Secrets/SSM, and a private SSM-only bastion.
+- Private S3 uploads bucket for book and author images, with public access blocked and server-side encryption enabled.
 - One-off ECS bootstrap task that creates or repairs the database app user before services are deployed.
 - Flyway migrations packaged as a dedicated container image and executed as a one-off ECS task to create tables and load test data into RDS.
 - Secrets Manager single-user rotation for the app-user secret, plus EventBridge-triggered ECS redeploys after rotation succeeds.
@@ -32,6 +33,7 @@ terraform/
     ├── rds
     ├── secrets
     ├── security
+    ├── s3
     ├── service-redeploy
     └── vpc-endpoints
 ```
@@ -51,6 +53,7 @@ Notes:
 - `terraform apply` now runs an idempotent ECS bootstrap task to create or repair the app DB user before the FE/BE services are created. The machine running Terraform needs `aws` and `jq` installed and valid AWS credentials.
 - The app-user secret uses single-user rotation. On the first apply Terraform only configures the rotation function and runs the `testSecret` step; it does not force an immediate password rotation during provisioning.
 - The migration task is active in the current `dev` environment. Terraform provisions the task definition, and CI runs it with the Flyway image after the infrastructure apply finishes.
+- ECS services intentionally ignore task definition drift in Terraform. After infra changes that alter task definitions, deploy through the CI deploy jobs or pass the Terraform task definition output as the fourth argument to `scripts/ci/deploy-service.sh` so the new environment variables are included in the registered deployment task definition.
 
 ## GitLab CI/CD variables
 

@@ -61,6 +61,14 @@ module "ecr" {
   tags        = var.tags
 }
 
+module "s3" {
+  source = "../../modules/s3"
+
+  project     = var.project
+  environment = var.environment
+  tags        = var.tags
+}
+
 module "rds" {
   source = "../../modules/rds"
 
@@ -109,9 +117,10 @@ module "iam" {
       module.app_secret.secret_arn
     ] : arn if arn != null
   ]
-  fe_repo_arn = module.ecr.fe_repository_arn
-  be_repo_arn = module.ecr.be_repository_arn
-  tags        = var.tags
+  fe_repo_arn       = module.ecr.fe_repository_arn
+  be_repo_arn       = module.ecr.be_repository_arn
+  upload_bucket_arn = module.s3.bucket_arn
+  tags              = var.tags
 }
 
 module "alb" {
@@ -143,36 +152,40 @@ module "ecs_cluster" {
 module "ecs" {
   source = "../../modules/ecs-service"
 
-  project                = var.project
-  environment            = var.environment
-  region                 = var.region
-  cluster_name           = module.ecs_cluster.cluster_name
-  cluster_id             = module.ecs_cluster.cluster_id
-  cluster_arn            = module.ecs_cluster.cluster_arn
-  fe_service_name        = local.fe_service_name
-  be_service_name        = local.be_service_name
-  fe_task_family         = local.fe_task_family
-  be_task_family         = local.be_task_family
-  private_app_subnet_ids = module.network.private_app_subnet_ids
-  fe_sg_id               = module.security.fe_sg_id
-  be_sg_id               = module.security.be_sg_id
-  fe_target_group_arn    = module.alb.fe_target_group_arn
-  be_target_group_arn    = module.alb.be_target_group_arn
-  internal_alb_dns_name  = module.alb.ialb_dns_name
-  execution_role_arn     = module.iam.ecs_task_execution_role_arn
-  task_role_arn          = module.iam.ecs_task_role_arn
-  app_secret_arn         = module.app_secret.secret_arn
-  need_ecs_exec          = var.need_ecs_exec
-  log_retention_days     = var.log_retention_days
-  fe_repository_url      = module.ecr.fe_repository_url
-  be_repository_url      = module.ecr.be_repository_url
-  fe_image_tag           = var.fe_image_tag
-  be_image_tag           = var.be_image_tag
-  fe_port                = var.ports.fe_app
-  be_port                = var.ports.be_app
-  fe_config              = var.ecs.fe
-  be_config              = var.ecs.be
-  tags                   = var.tags
+  project                    = var.project
+  environment                = var.environment
+  region                     = var.region
+  cluster_name               = module.ecs_cluster.cluster_name
+  cluster_id                 = module.ecs_cluster.cluster_id
+  cluster_arn                = module.ecs_cluster.cluster_arn
+  fe_service_name            = local.fe_service_name
+  be_service_name            = local.be_service_name
+  fe_task_family             = local.fe_task_family
+  be_task_family             = local.be_task_family
+  private_app_subnet_ids     = module.network.private_app_subnet_ids
+  fe_sg_id                   = module.security.fe_sg_id
+  be_sg_id                   = module.security.be_sg_id
+  fe_target_group_arn        = module.alb.fe_target_group_arn
+  be_target_group_arn        = module.alb.be_target_group_arn
+  internal_alb_dns_name      = module.alb.ialb_dns_name
+  execution_role_arn         = module.iam.ecs_task_execution_role_arn
+  task_role_arn              = module.iam.ecs_task_role_arn
+  app_secret_arn             = module.app_secret.secret_arn
+  need_ecs_exec              = var.need_ecs_exec
+  log_retention_days         = var.log_retention_days
+  fe_repository_url          = module.ecr.fe_repository_url
+  be_repository_url          = module.ecr.be_repository_url
+  fe_image_tag               = var.fe_image_tag
+  be_image_tag               = var.be_image_tag
+  upload_bucket_name         = module.s3.bucket_name
+  s3_prefix_books            = "books"
+  s3_prefix_authors          = "authors"
+  s3_presign_expires_seconds = 900
+  fe_port                    = var.ports.fe_app
+  be_port                    = var.ports.be_app
+  fe_config                  = var.ecs.fe
+  be_config                  = var.ecs.be
+  tags                       = var.tags
 
   depends_on = [
     module.alb,

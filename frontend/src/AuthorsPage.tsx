@@ -1,6 +1,7 @@
 import { Alert, Button, Table } from "antd";
 import "./App.css";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { IconEdit } from "./components/IconEdit";
 import { IconDelete } from "./components/IconDelete";
 import { IconView } from "./components/IconView";
@@ -11,11 +12,22 @@ import { ViewAuthorModal } from "./components/ViewAuthorModal";
 import { DeleteAuthorModal } from "./components/DeleteAuthorModal";
 import { API_URL, getErrorMessage, readJson } from "./api";
 
+type AuthorTableRow = Author & {
+   key: number;
+   image: ReactNode;
+   actions: ReactNode;
+};
+
 const columns = [
    {
       title: "ID",
       dataIndex: "id",
       key: "id",
+   },
+   {
+      title: "Image",
+      dataIndex: "image",
+      key: "image",
    },
    {
       title: "Author",
@@ -51,7 +63,7 @@ const columns = [
 
 function AuthorsPage() {
    const [authors, setAuthors] = useState<Author[]>([]);
-   const [dataSource, setDataSource] = useState<Author[]>([]);
+   const [dataSource, setDataSource] = useState<AuthorTableRow[]>([]);
    const [activeAuthor, setActiveAuthor] = useState<Author>();
    const [isAddEditModalOpen, setIsAddEditModalOpen] = useState(false);
    const [isViewModalOpen, setIsViewModalOpen] = useState(false);
@@ -213,13 +225,28 @@ function AuthorsPage() {
       setIsDeleteModalOpen(true);
    };
 
+   const renderAuthorImage = (author: Author) => {
+      if (!author.imageUrl) {
+         return <span className="text-gray-400">No image</span>;
+      }
+
+      return (
+         <img
+            src={author.imageUrl}
+            alt={author.name}
+            className="h-14 w-14 rounded border bg-gray-50 object-cover"
+         />
+      );
+   };
+
    const formatAuthorsForDisplay = (nextAuthors: Author[]) => {
-      const nextDataSource: Author[] = [];
+      const nextDataSource: AuthorTableRow[] = [];
 
       for (const author of nextAuthors) {
          const authorObj = {
             key: author.id,
             id: author.id,
+            image: renderAuthorImage(author),
             name: author.name,
             birthday: author.birthday,
             bio: author.bio,

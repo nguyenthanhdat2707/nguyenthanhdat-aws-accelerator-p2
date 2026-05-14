@@ -54,6 +54,14 @@ output "db_secret_arn" {
   value = module.app_secret.secret_arn
 }
 
+output "uploads_bucket_name" {
+  value = module.s3.bucket_name
+}
+
+output "uploads_bucket_arn" {
+  value = module.s3.bucket_arn
+}
+
 output "bastion_instance_id" {
   value = try(module.bastion[0].instance_id, null)
 }
@@ -90,6 +98,8 @@ output "gitlab_ci_variables" {
     ECS_CLUSTER_NAME                 = module.ecs.cluster_name
     ECS_FE_SERVICE_NAME              = module.ecs.fe_service_name
     ECS_BE_SERVICE_NAME              = module.ecs.be_service_name
+    ECS_FE_TASK_DEFINITION_ARN       = module.ecs.fe_task_definition_arn
+    ECS_BE_TASK_DEFINITION_ARN       = module.ecs.be_task_definition_arn
     MIGRATION_TASK_DEFINITION_FAMILY = module.migration_task.task_definition_family
     MIGRATION_SG_ID                  = module.security.migration_sg_id
     PRIVATE_APP_SUBNET_IDS           = join(",", module.network.private_app_subnet_ids)

@@ -8,9 +8,10 @@ source "$SCRIPT_DIR/common.sh"
 require_cmd aws jq
 require_env ECS_CLUSTER_NAME
 
-service_name="${1:?usage: deploy-service.sh <service_name> <container_name> <image_uri>}"
-container_name="${2:?usage: deploy-service.sh <service_name> <container_name> <image_uri>}"
-image_uri="${3:?usage: deploy-service.sh <service_name> <container_name> <image_uri>}"
+service_name="${1:?usage: deploy-service.sh <service_name> <container_name> <image_uri> [base_task_definition]}"
+container_name="${2:?usage: deploy-service.sh <service_name> <container_name> <image_uri> [base_task_definition]}"
+image_uri="${3:?usage: deploy-service.sh <service_name> <container_name> <image_uri> [base_task_definition]}"
+base_task_definition="${4:-}"
 
 current_task_definition="$(
   aws ecs describe-services \
@@ -25,7 +26,11 @@ if [[ -z "$current_task_definition" || "$current_task_definition" == "None" ]]; 
   exit 1
 fi
 
-new_task_definition="$(register_task_definition_with_image "$current_task_definition" "$container_name" "$image_uri")"
+if [[ -z "$base_task_definition" ]]; then
+  base_task_definition="$current_task_definition"
+fi
+
+new_task_definition="$(register_task_definition_with_image "$base_task_definition" "$container_name" "$image_uri")"
 
 aws ecs update-service \
   --cluster "$ECS_CLUSTER_NAME" \

@@ -4,16 +4,16 @@ export interface Book {
     releaseDate: string;
     description: string;
     pages: number;
-    imageKey?: string;
-    imageUrl?: string;
+    imageKey?: string | null;
+    imageUrl?: string | null;
     createdAt: string;
     updatedAt: string;
     authorId: number;
     name: string;
     birthday: string;
     bio: string;
-    authorImageKey?: string;
-    authorImageUrl?: string;
+    authorImageKey?: string | null;
+    authorImageUrl?: string | null;
 }
 
 export interface BookDTO {

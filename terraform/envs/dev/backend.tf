@@ -1,8 +1,9 @@
 terraform {
   backend "s3" {
-    bucket  = "xbrain-tfstate-728033416182"
+    bucket  = "tdat-be-terraform-bookproject"
     key     = "xbrain/dev/terraform.tfstate"
-    region  = "ap-southeast-1"
+    region  = "us-west-2"
     encrypt = true
+    # Lưu ý: Do không dùng DynamoDB nên sẽ không có tính năng Locking
   }
 }

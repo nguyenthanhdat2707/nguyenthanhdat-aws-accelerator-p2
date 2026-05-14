@@ -10,18 +10,30 @@ stages:
 variables:
   TF_ROOT: "terraform/envs/dev"
   TF_OUTPUTS_FILE: "terraform/envs/dev/terraform-outputs.json"
+
   FE_CONTEXT: "frontend"
   BE_CONTEXT: "backend"
+
   FE_DOCKERFILE: "frontend/Dockerfile"
   BE_DOCKERFILE: "backend/Dockerfile"
+
   MIGRATION_CONTEXT: "database/flyway"
   MIGRATION_DOCKERFILE: "database/flyway/Dockerfile"
+
   FE_CONTAINER_NAME: "fe"
   BE_CONTAINER_NAME: "be"
+
   VITE_API_URL: "/api"
   NGINX_API_UPSTREAM: "http://backend:8080"
+
   AWS_PAGER: ""
-  DOCKER_BUILDKIT: "0"
+
+  # Bật BuildKit cho docker build
+  DOCKER_BUILDKIT: "1"
+
+  # Terraform provider cache nằm trong workspace,
+  # GitLab Runner sẽ archive/cache folder này qua /cache trên runner host
+  TF_PLUGIN_CACHE_DIR: "$CI_PROJECT_DIR/.terraform.d/plugin-cache"
 
 default:
   image: alpine:3.20
@@ -39,29 +51,69 @@ default:
     - ip route
     - bash scripts/ci/assert-runner-tools.sh bash aws jq docker terraform
 
+# -------------------------
+# Cache templates
+# -------------------------
+
+.fe_npm_cache: &fe_npm_cache
+  key:
+    files:
+      - frontend/package-lock.json
+  paths:
+    - frontend/.npm/
+  policy: pull-push
+
+.be_npm_cache: &be_npm_cache
+  key:
+    files:
+      - backend/package-lock.json
+  paths:
+    - backend/.npm/
+  policy: pull-push
+
+.terraform_provider_cache: &terraform_provider_cache
+  key:
+    files:
+      - terraform/envs/dev/.terraform.lock.hcl
+  paths:
+    - .terraform.d/plugin-cache/
+  policy: pull-push
+
+# -------------------------
+# Validate
+# -------------------------
+
 terraform_validate:
   stage: validate
+  cache: *terraform_provider_cache
   script:
+    - mkdir -p "$TF_PLUGIN_CACHE_DIR"
     - terraform fmt -check -recursive terraform
     - terraform -chdir="$TF_ROOT" init -backend=false -input=false
     - terraform -chdir="$TF_ROOT" validate
+
+# -------------------------
+# Test
+# -------------------------
 
 fe_test:
   stage: test
   image: node:20-alpine
   before_script: []
+  cache: *fe_npm_cache
   script:
     - cd "$FE_CONTEXT"
-    - npm ci
+    - npm ci --cache .npm --prefer-offline
     - npm test
 
 be_test:
   stage: test
   image: node:20-alpine
   before_script: []
+  cache: *be_npm_cache
   script:
     - cd "$BE_CONTEXT"
-    - npm ci
+    - npm ci --cache .npm --prefer-offline
     - npm test
 
 local_smoke:
@@ -69,12 +121,18 @@ local_smoke:
   script:
     - bash scripts/ci/run-smoke-e2e.sh
 
+# -------------------------
+# Terraform plan/apply
+# -------------------------
+
 terraform_plan:
   stage: infra_plan
+  cache: *terraform_provider_cache
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - when: never
   script:
+    - mkdir -p "$TF_PLUGIN_CACHE_DIR"
     - aws sts get-caller-identity
     - terraform -chdir="$TF_ROOT" init -input=false
     - terraform -chdir="$TF_ROOT" plan -input=false -out=tfplan
@@ -87,6 +145,7 @@ terraform_plan:
 terraform_apply:
   stage: infra_apply
   resource_group: dev-infra
+  cache: *terraform_provider_cache
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: manual
@@ -96,12 +155,17 @@ terraform_apply:
     - job: terraform_plan
       artifacts: true
   script:
+    - mkdir -p "$TF_PLUGIN_CACHE_DIR"
     - terraform -chdir="$TF_ROOT" init -input=false
     - terraform -chdir="$TF_ROOT" apply -input=false tfplan
     - terraform -chdir="$TF_ROOT" output -json > "$TF_OUTPUTS_FILE"
   artifacts:
     paths:
       - terraform/envs/dev/terraform-outputs.json
+
+# -------------------------
+# Build images
+# -------------------------
 
 build_fe:
   stage: build
@@ -139,6 +203,10 @@ build_migration:
     - eval "$(bash scripts/ci/export-tf-output-env.sh)"
     - bash scripts/ci/build-and-push.sh "$MIGRATION_CONTEXT" "$ECR_BE_REPO" "$MIGRATION_DOCKERFILE" "flyway-$CI_COMMIT_SHORT_SHA" "flyway-latest"
 
+# -------------------------
+# Deploy
+# -------------------------
+
 migrate_db:
   stage: deploy
   resource_group: dev-deploy
@@ -167,7 +235,7 @@ deploy_be:
       artifacts: true
   script:
     - eval "$(bash scripts/ci/export-tf-output-env.sh)"
-    - bash scripts/ci/deploy-service.sh "$ECS_BE_SERVICE_NAME" "$BE_CONTAINER_NAME" "$ECR_BE_REPO:$CI_COMMIT_SHORT_SHA"
+    - bash scripts/ci/deploy-service.sh "$ECS_BE_SERVICE_NAME" "$BE_CONTAINER_NAME" "$ECR_BE_REPO:$CI_COMMIT_SHORT_SHA" "$ECS_BE_TASK_DEFINITION_ARN"
 
 deploy_fe:
   stage: deploy
@@ -182,7 +250,11 @@ deploy_fe:
       artifacts: true
   script:
     - eval "$(bash scripts/ci/export-tf-output-env.sh)"
-    - bash scripts/ci/deploy-service.sh "$ECS_FE_SERVICE_NAME" "$FE_CONTAINER_NAME" "$ECR_FE_REPO:$CI_COMMIT_SHORT_SHA"
+    - bash scripts/ci/deploy-service.sh "$ECS_FE_SERVICE_NAME" "$FE_CONTAINER_NAME" "$ECR_FE_REPO:$CI_COMMIT_SHORT_SHA" "$ECS_FE_TASK_DEFINITION_ARN"
+
+# -------------------------
+# Smoke after deploy
+# -------------------------
 
 smoke_after_deploy:
   stage: smoke

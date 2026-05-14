@@ -45,6 +45,16 @@ data "aws_iam_policy_document" "ecs_task_execution_secret_access" {
 
 data "aws_iam_policy_document" "ecs_task_runtime_policy" {
   statement {
+    sid = "ManageUploadedImages"
+    actions = [
+      "s3:PutObject",
+      "s3:GetObject",
+      "s3:DeleteObject"
+    ]
+    resources = ["${var.upload_bucket_arn}/*"]
+  }
+
+  statement {
     sid = "EnableEcsExecChannels"
     actions = [
       "ssmmessages:CreateControlChannel",
